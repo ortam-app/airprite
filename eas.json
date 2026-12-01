@@ -1,0 +1,26 @@
+{
+  "cli": {
+    "version": ">=16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true,
+        "image": "sdk-56"
+      }
+    },
+    "production": {
+      "distribution": "store",
+      "ios": {
+        "image": "sdk-56"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {}
+    }
+  }
+}
