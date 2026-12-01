@@ -1,0 +1,11 @@
+node_modules/
+.expo/
+/dist/
+/ios/
+/android/
+/native-assets/
+/game.generated.js
+*.ipa
+.env*
+*.p12
+*.mobileprovision
