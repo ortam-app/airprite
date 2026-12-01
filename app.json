@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "AIRPIRE",
+    "slug": "airpire",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "platforms": [
+      "ios"
+    ],
+    "userInterfaceStyle": "dark",
+    "icon": "./native-assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "com.airpire.aviation",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "updates": {
+      "enabled": false
+    }
+  }
+}
