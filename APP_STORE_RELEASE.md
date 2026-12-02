@@ -3,9 +3,9 @@
 Durum: iOS test adayı kaynak kodu. İmzalı IPA, TestFlight ve App Review henüz tamamlanmadı.
 
 ## Build
-Node 20.19+ ile repo kökünde:
+Node 24 LTS ile repo kökünde:
 ```sh
-npm install
+npm ci
 npm test
 npx expo install --check
 npx expo-doctor
@@ -15,7 +15,7 @@ npx eas-cli build:configure
 npx eas-cli build --platform ios --profile production
 npx eas-cli submit --platform ios --latest
 ```
-İlk EAS bağlantısı ve Apple imzalama bilgilerini hesap sahibi doğrular. Bundle ID önerisi com.airpire.aviation; müsaitliği ve hesap sahipliği henüz doğrulanmadı. Expo SDK 56, EAS sdk-56 imajı (Xcode 26.4+) hedeflenir. CI yalnızca kaynak/bundle kontrolleridir, imzalı derleme değildir.
+İlk EAS bağlantısı ve Apple imzalama bilgilerini hesap sahibi doğrular. Bundle ID önerisi com.airpire.aviation; müsaitliği ve hesap sahipliği henüz doğrulanmadı. Expo SDK 57 kullanılır. EAS, SDK ile uyumlu derleme imajını otomatik seçer. CI yalnızca kaynak/bundle kontrolleridir, imzalı derleme değildir.
 
 ## App Store taslak metinleri (TR)
 - Ad: AIRPIRE: Aviation Empire (müsaitliği kontrol edilmeli)

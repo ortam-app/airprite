@@ -4,7 +4,7 @@
   "private": true,
   "main": "index.js",
   "engines": {
-    "node": ">=20.19.0"
+    "node": "^22.13.0 || >=24.3.0"
   },
   "scripts": {
     "postinstall": "node scripts/prepare-native.cjs",
@@ -16,13 +16,13 @@
     "build:ios": "npx eas-cli build --platform ios --profile production"
   },
   "dependencies": {
-    "expo": "~56.0.0",
-    "react": "19.2.3",
-    "react-native": "0.85.3",
-    "react-native-webview": "13.16.1",
-    "expo-haptics": "~56.0.3",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "^57.0.9",
+    "expo-haptics": "~57.0.3",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
     "react-native-safe-area-context": "~5.7.0",
-    "expo-status-bar": "~56.0.4"
+    "react-native-webview": "13.16.1"
   }
 }
