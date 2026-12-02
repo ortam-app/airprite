@@ -11,6 +11,10 @@
         "image": "auto"
       }
     },
+    "premium-preview": {
+      "extends": "preview",
+      "env": { "AIRPIRE_EDITION": "premium" }
+    },
     "production": {
       "distribution": "store",
       "ios": {

@@ -2,6 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
 const root=path.resolve(__dirname,'..');
 let h=fs.readFileSync(path.join(root,'index.html'),'utf8');
 function patch(a,b){if(!h.includes(a))throw new Error('Native sync anchor missing: '+a);h=h.replace(a,()=>b)}
+if(process.env.AIRPIRE_EDITION==='premium')patch('const PREMIUM_EDITION=false;', 'const PREMIUM_EDITION=true;');
 patch('<head>','<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; media-src blob: data:; form-action \'none\'"><script>window.__airpireSave=__AIRPIRE_INITIAL_STATE__;window.__airpireActive=true;</script>');
 patch('for(const key of [KEY,BACKUP])','if(valid(window.__airpireSave))s=window.__airpireSave;else for(const key of [KEY,BACKUP])');
 patch('let lastBackupDay=-1;function save(){','function sendNative(type,data){try{window.ReactNativeWebView.postMessage(JSON.stringify({type,data}));return true}catch{return false}}let lastBackupDay=-1;function save(){');
@@ -12,7 +13,7 @@ patch('if(document.hidden||t-prev<30)return;','if(document.hidden||!window.__air
 patch("case'export':{let url=", "case'export':{if(sendNative('export',s))return;let url=");
 patch("case'import':$('import').click();return;", "case'import':if(!sendNative('import',null))$('import').click();return;");
 patch("if(navigator.vibrate)navigator.vibrate(12);","sendNative('haptic',null);");
-patch('render();requestAnimationFrame(draw);startClock();setInterval(liveMarket,1000);', "window.__airpireRestore=function(data){if(!valid(data)){sendNative('restoreResult',false);return}stopClock();if(audio)audio.suspend();s=data;s.sound=false;lastBackupDay=-1;pendingClockRender=false;tab='home';status('Kayıt yüklendi.');startClock();sendNative('restoreResult',true)};window.__airpireLifecycle=function(active){window.__airpireActive=!!active;if(!active){stopClock();if(audio)audio.suspend();save()}else{startClock();if(audio&&s.sound)audio.resume().catch(()=>{});render()}};render();requestAnimationFrame(draw);startClock();setInterval(liveMarket,1000);sendNative('ready',null);save();");
+patch('render();requestAnimationFrame(draw);startClock();setInterval(liveMarket,1000);', "window.__airpireRestore=function(data){if(!valid(data)){sendNative('restoreResult',false);return}stopClock();if(audio)audio.suspend();s=restoreClock(s,data);s.sound=false;lastBackupDay=-1;pendingClockRender=false;tab='home';status('Kayıt yüklendi.');startClock();sendNative('restoreResult',true)};window.__airpireLifecycle=function(active){window.__airpireActive=!!active;if(!active){stopClock();if(audio)audio.suspend();save()}else{startClock();if(audio&&s.sound)audio.resume().catch(()=>{});render()}};render();requestAnimationFrame(draw);startClock();setInterval(liveMarket,1000);sendNative('ready',null);save();");
 const scripts=[...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);if(scripts.length!==3)throw Error('Invalid native scripts');for(const s of scripts)new Function(s.replace('__AIRPIRE_INITIAL_STATE__','null'));
 fs.writeFileSync(path.join(root,'game.generated.js'),'export default '+JSON.stringify(h)+';\n');
 // Original opaque 1024px icon, generated with no external image dependencies.

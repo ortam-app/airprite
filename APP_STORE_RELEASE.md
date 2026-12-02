@@ -27,7 +27,7 @@ npx eas-cli submit --platform ios --latest
 - Destek: https://ortam-app.github.io/airprite/support.html (hesap sahibi düzenli olarak izlemeli; destek iletişim bilgilerini doğrulamalı)
 
 ## Review notu (EN)
-AIRPIRE is an offline single-player business simulation. All securities, coins and funds are fictional in-game instruments, not real financial services. No real-money exchange, withdrawals, ads, accounts or in-app purchases are enabled in this build. The game is bundled locally; native haptics, save/restore and system sharing are implemented. In-game days advance every 120 foreground seconds. No login is required. The app must be tested on real devices before submission.
+AIRPIRE is an offline single-player business simulation. All securities, coins and funds are fictional in-game instruments, not real financial services. No real-money exchange, withdrawals, ads, accounts or in-app purchases are enabled in this build. The game is bundled locally; native haptics, save/restore and system sharing are implemented. In-game days advance every 48 foreground minutes (30× real time). No login is required. The app must be tested on real devices before submission.
 
 ## Yayından önce kontrol
 - [ ] EAS bağımlılık kurulumu, Expo Doctor, native build ve imzalama

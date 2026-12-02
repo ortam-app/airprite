@@ -6,3 +6,18 @@ let s=g.fresh(),a=g.ap(s);assert(g.valid(s));assert(!g.buy(s,'runway'));for(cons
 const generated=fs.readFileSync(path.join(root,'game.generated.js'),'utf8');const native=JSON.parse(generated.slice('export default '.length).trim().slice(0,-1)).replace('__AIRPIRE_INITIAL_STATE__','null');const ns=[...native.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(x=>x[1]);assert.equal(ns.length,3);ns.forEach(sc=>new Function(sc));assert(native.includes('window.__airpireLifecycle'));assert(native.includes('window.__airpireRestore'));assert(native.includes("connect-src 'none'"));
 const icon=fs.readFileSync(path.join(root,'native-assets/icon.png'));assert.equal(icon.readUInt32BE(16),1024);assert.equal(icon.readUInt32BE(20),1024);assert.equal(icon[25],2);
 console.log('PASS: game engine, native bundle syntax, local-only configuration, standard clock controls, opaque 1024px icon.');
+const clock=g.migrateClock(g.fresh());
+assert.equal(clock.clockRemaining,2880);
+assert.equal(g.migrateClock({...g.fresh(),clockRemaining:60}).clockRemaining,1440);
+assert(g.valid(clock));
+const expected=JSON.parse(JSON.stringify(clock));
+assert.equal(g.skipWeek(clock,false,1000),false);
+assert.equal(g.skipWeek(clock,true,1000),true);
+for(let day=0;day<7;day++)g.settleDay(expected);
+assert.deepEqual(clock,{...expected,updated:clock.updated,nextSkipAt:301000});
+const loaded=g.restoreClock(clock,JSON.parse(JSON.stringify(expected)));
+assert.equal(g.skipWeek(loaded,true,300999),false);
+assert.equal(g.skipWeek(loaded,true,301000),true);
+assert.equal(loaded.day,14);
+assert.equal(loaded.clockRemaining,2880);
+assert(native.includes('const PREMIUM_EDITION='+(process.env.AIRPIRE_EDITION==='premium')+';'));
